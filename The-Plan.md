@@ -20,9 +20,9 @@ The current implementations are:
   - language: C++
   - file: `toolkit/components/autocomplete/nsAutoCompleteController.cpp`
 
-The plan:
+### The plan:
 
-- First step:
+#### First step
 
 What we really care about, initially, is rendering the popup contents in an iframe, rather than in XUL. It seems the simplest approach is to replace the XBL AutoCompletePopup implementation with a JS implementation, and use just enough XUL to get a `<browser>` element inserted in place of the popup body. To get/set popup state, for instance, check the currently-selected index, we can use postmessage (components/modules/WebChannel.jsm). Technically, we could implement a new Popup in XBL...but XBL is so difficult to work with that it would almost certainly be slower and buggier.
 
@@ -32,7 +32,7 @@ Based on an initial skim, it looks like the existing controller doesn't mess wit
 
 I haven't looked through the test code yet, so I'm not sure what the simplest approach will be there.
 
-- Beyond the first step: adding additional data
+#### Beyond the first step: adding additional data
 
 We want to send data to the Popup from additional services, for example, search suggestion, favicon, or places data. We already do this in [the proof of concept branch(https://github.com/mozilla/universal-search-gecko-dev/tree/first-throwaway-prototype).
 
