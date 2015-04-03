@@ -34,7 +34,7 @@ I haven't looked through the test code yet, so I'm not sure what the simplest ap
 
 #### Beyond the first step: adding additional data
 
-We want to send data to the Popup from additional services, for example, search suggestion, favicon, or places data. We already do this in [the proof of concept branch(https://github.com/mozilla/universal-search-gecko-dev/tree/first-throwaway-prototype).
+We want to send data to the Popup from additional services, for example, search suggestion, favicon, or places data. We already do this in [the proof of concept branch](https://github.com/mozilla/universal-search-gecko-dev/tree/first-throwaway-prototype).
 
 To add data cleanly, we'll need to add these services to the Controller. I want to minimize the amount of time I spend in C++, so I'll probably create a JS helper class that sits between the Controller and any services, assembles whatever data we want to send to the Popup, and have the C++ Controller simply send the pre-assembled packet down, rather than having the Controller directly access services and data.
 
